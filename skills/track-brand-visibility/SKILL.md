@@ -75,7 +75,7 @@ curl -s -X POST "https://api.trackee.dev/v1/scans" \
   }'
 ```
 
-Poll using `data.id` until `data.done` is true.
+Check `data.done` on submission. While false, poll using `data.id`. Check `data.progress.failed` for partial or total failure.
 
 ```bash
 curl -s "https://api.trackee.dev/v1/scans/SCAN_ID" \
@@ -90,6 +90,6 @@ Each brand is its own tracked workspace. For an agency managing many clients, cr
 
 ## Common Pitfalls
 
-- Recommendations and alerts return little until a brand has stored snapshots. Run a visibility check with the `brandId` or let a tracker fire first.
+- A visibility check with `brandId` saves snapshots for recommendations. Only tracker runs generate change alerts.
 - Do not set a tracker interval below the plan minimum; keep cadence sensible to control credit spend.
-- Bulk scans are asynchronous. Do not treat the immediate `pending` response as the final result; poll `get_scan`.
+- Include `brandId` on a bulk scan to save successful checks to brand history. The example above runs a standalone scan.

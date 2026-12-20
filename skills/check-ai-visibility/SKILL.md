@@ -23,7 +23,7 @@ Three questions map to three calls:
 4. Pass `brandId` only when the result should be saved to a tracked brand's history.
 5. Run `get_visibility`. Report per-engine mention (yes/no), position when mentioned, coverage, and share of voice.
 6. If the user wants the wording, run `run_prompt` and quote the relevant lines plus cited sources.
-7. Note the credit cost: 3 credits per successful engine or 6 for Grok, plus 8 with web search and 1 with sentiment.
+7. Note the credit cost: 3 credits per successful engine or 6 for Grok, plus 8 with web search. Sentiment adds 1 credit per successful engine on visibility checks only. Raw prompts do not accept sentiment.
 
 ## Payload Shape
 
@@ -53,7 +53,7 @@ curl -s -X POST "https://api.trackee.dev/v1/visibility" \
   }'
 ```
 
-One engine, with sentiment (acts as a per-engine rank tracker):
+One visibility check with sentiment:
 
 ```bash
 curl -s -X POST "https://api.trackee.dev/v1/visibility" \
@@ -93,7 +93,7 @@ curl -s -X POST "https://api.trackee.dev/v1/rank" \
 Read the following fields inside `data`.
 
 - `results[]` has one entry per engine with `mentioned` and, when listed, `position`.
-- `summary` rolls up `coverage_pct`, `avg_position`, and `share_of_voice` (share of voice needs `competitors`).
+- `summary` rolls up `coverage_pct`, `avg_position`, and `share_of_voice` (share of voice needs competitors in the request or on the saved brand).
 - For `rank`, `ai_overview.present` says whether Google shows an AI Overview, and `ai_overview.cited` says whether the domain is referenced in it.
 
 ## Common Pitfalls

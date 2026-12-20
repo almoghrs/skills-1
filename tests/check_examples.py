@@ -43,9 +43,10 @@ if __name__ == "__main__":
     for file in [Path("README.md"), *Path("skills").glob("*/SKILL.md")]:
         text = file.read_text().replace("\\\n", " ")
         for block in re.findall(r"```bash\n(.*?)```", text, re.DOTALL):
-            for command in re.split(r"\n\s*\n", block):
-                if command.startswith("curl "):
-                    check(command, spec["paths"])
-                    total += 1
+            for command in re.findall(
+                r"^ *curl .*?(?=^ *curl |\Z)", block, re.MULTILINE | re.DOTALL
+            ):
+                check(command, spec["paths"])
+                total += 1
     assert total > 0
     print(f"Validated {total} curl examples")

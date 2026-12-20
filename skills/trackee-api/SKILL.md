@@ -85,9 +85,9 @@ Check the maximum cost before a paid request. State the cost before large batche
 
 - Engines are `chatgpt`, `claude`, `gemini`, `perplexity` and `grok`. Use `list_models` for current models. Grok accepts at most 500 characters per prompt. Bulk scans support only `chatgpt`, `claude` and `gemini` (1–25 prompts).
 - Pass a `brandId` on `get_visibility` when the result should be saved to a brand's history; omit it for a one-off check. Both visibility and scans still require `brand`. A missing or inaccessible saved brand returns 404.
-- Recommendations and alerts read stored history. They only return useful data after visibility checks or a tracker have run for that brand.
+- Recommendations use stored snapshots. Only tracker runs generate change alerts.
 - `get_mentions` and `get_citations` accept a `domain` alongside the brand. Include it to disambiguate common brand names.
-- Bulk scans are asynchronous: `create_scan` returns an id with status `pending`; poll `get_scan` until `data.done` is true.
+- Check `data.done` on the `create_scan` response. While false, poll `get_scan` with `data.id`. Check `data.progress.failed` even when the status is `completed`.
 - Do not invent response fields. Discover them from Trackee tools or the OpenAPI spec.
 
 ## Common REST Endpoints
